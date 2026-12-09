@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:push-lab@localhost}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_KEYS_FILE: /tmp/vapid.json
+      SUBSCRIPTIONS_FILE: /tmp/web-push-subscriptions.json
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      NOTIFY_TOKEN: ${NOTIFY_TOKEN:-}
